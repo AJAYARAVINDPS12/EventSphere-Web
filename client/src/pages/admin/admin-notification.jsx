@@ -33,7 +33,7 @@ const AdminNotification = () => {
     const markAsRead = async (id) => {
         try {
             await markAdminNotificationAsRead(id);
-            setNotifications(notifications.map(n => 
+            setNotifications(notifications.map(n =>
                 n.id === id ? { ...n, unread: false } : n
             ));
         } catch (err) {
@@ -56,7 +56,7 @@ const AdminNotification = () => {
     };
 
     const getIcon = (type) => {
-        switch(type) {
+        switch (type) {
             case 'security': return <Shield size={18} />;
             case 'user': return <UserCheck size={18} />;
             case 'alert': return <AlertCircle size={18} />;
@@ -69,7 +69,7 @@ const AdminNotification = () => {
     return (
         <div className="admin-layout">
             <AdminNavbar />
-            
+
             <main className="admin-main">
                 <header className="admin-header">
                     <div className="header-nav">
@@ -98,8 +98,8 @@ const AdminNotification = () => {
                                 </div>
                             ) : notifications.length > 0 ? (
                                 notifications.map((notification) => (
-                                    <div 
-                                        key={notification.id} 
+                                    <div
+                                        key={notification.id}
                                         className={`alert-entry ${notification.unread ? 'new-alert' : ''}`}
                                         onClick={() => markAsRead(notification.id)}
                                     >
