@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Theme variables - Default Light */
+  --admin-bg: #f8fafc;
+  --admin-sidebar-bg: #ffffff;
+  --admin-header-bg: #ffffff;
+  --admin-card-bg: #ffffff;
+  --admin-text-main: #1e293b;
+  --admin-text-sub: #64748b;
+  --admin-border: #e2e8f0;
+  --admin-accent: #3b82f6;
+  --admin-accent-hover: #2563eb;
+  --admin-bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+
+  /* Unified App Variables (used by both user and admin) */
+  --app-bg: var(--admin-bg);
+  --app-card-bg: var(--admin-card-bg);
+  --app-text-main: var(--admin-text-main);
+  --app-text-sub: var(--admin-text-sub);
+  --app-border: var(--admin-border);
+  --app-accent: #10b981; /* User side preference for emerald/green */
+  --app-accent-hover: #059669;
+}
+
+[data-theme='dark'] {
+  --admin-bg: #000000;
+  --admin-sidebar-bg: #050505;
+  --admin-header-bg: #030303;
+  --admin-card-bg: #080808;
+  --admin-text-main: #ffffff;
+  --admin-text-sub: #a1a1aa;
+  --admin-border: #18181b;
+  --admin-accent: #3b82f6;
+  --admin-accent-hover: #60a5fa;
+  --admin-bg-gradient: linear-gradient(180deg, #000000 0%, #0a0a0a 100%);
+
+  /* Unified Dark */
+  --app-bg: var(--admin-bg);
+  --app-card-bg: var(--admin-card-bg);
+  --app-text-main: var(--admin-text-main);
+  --app-text-sub: var(--admin-text-sub);
+  --app-border: var(--admin-border);
+  --app-accent: #10b981;
+}
+
+[data-theme='default'], [data-theme='light'] {
+  --admin-bg: #f8fafc;
+  --admin-sidebar-bg: #ffffff;
+  --admin-header-bg: #ffffff;
+  --admin-card-bg: #ffffff;
+  --admin-text-main: #1e293b;
+  --admin-text-sub: #64748b;
+  --admin-border: #e2e8f0;
+  --admin-accent: #3b82f6;
+  --admin-accent-hover: #2563eb;
+  --admin-bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+
+  /* Unified Light */
+  --app-bg: var(--admin-bg);
+  --app-card-bg: var(--admin-card-bg);
+  --app-text-main: var(--admin-text-main);
+  --app-text-sub: var(--admin-text-sub);
+  --app-border: var(--admin-border);
+  --app-accent: #10b981;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* DASHBOARD LAYOUT SHARED */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background: var(--app-bg);
+  color: var(--app-text-main);
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--app-bg);
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-card-bg);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 0.6rem 1.2rem;
+  width: 400px;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background: #10b981;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
